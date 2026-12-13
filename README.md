@@ -1,27 +1,5 @@
 # VeriBrand — AI-Powered Enterprise Brand Governance Platform
 
-**Team KR8** | CodeZen India 2026 — Final Round (Top 50 Finalist)
-
-| Member | Role | Email |
-|---|---|---|
-| Rishu Raj | Team Lead & Full-Stack Architect | rajrishu1401@gmail.com |
-| Kuldeep Chaudhary | Backend & Database Systems | kuldeepchaudhary.0904@gmail.com |
-| Krishna Bhist | Frontend & UI/UX Systems | b.krishnaworks@gmail.com |
-| Daksh Mehrotra | AI/ML & Multi-Modal Pipeline | mehrotradaksh2005@gmail.com |
-
----
-
-## Live Deployments & Repository
-
-| Target | URL |
-|---|---|
-| **Live Production Web App (Custom Domain)** | **https://veribrand.xyz** |
-| **Vercel Mirror Deployment** | https://veri-brand-umber.vercel.app |
-| **Backend REST API (Render)** | https://veribrand-backend.onrender.com |
-| **Public Source Repository (GitHub)** | https://github.com/rajrishu1401/VeriBrand |
-| **Final Documentation PDF** | Available in repo root (`TeamKR8_Round3.pdf`) |
-
----
 
 ## What It Does
 
@@ -145,6 +123,6 @@ Frontend runs at `http://localhost:3000`.
 
 ---
 
-## CodeZen India 2026 — Team KR8
+## CodeZen India 2026
 - **Project Name:** VeriBrand
 - **Submission Type:** Round 3 Final Product
