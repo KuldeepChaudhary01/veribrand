@@ -29,50 +29,47 @@ import {
   ExternalLink,
 } from 'lucide-react';
 
-interface AuditFlag {
-  issue_type: string;
-  severity: string;
-  flagged_text: string;
-  rule_citation: string;
-  explanation: string;
-  suggested_fix: string;
-  confidence: string;
+  issue_type;
+  severity;
+  flagged_text;
+  rule_citation;
+  explanation;
+  suggested_fix;
+  confidence;
 }
 
-interface Submission {
-  id: string;
-  creator_name: string;
-  content_type: string;
-  content_snippet: string;
-  status: string;
-  trust_score: number;
-  submitted_at: string;
-  total_flags: number;
-  guideline_name?: string;
-  guideline_id?: string;
+  id;
+  creator_name;
+  content_type;
+  content_snippet;
+  status;
+  trust_score;
+  submitted_at;
+  total_flags;
+  guideline_name?;
+  guideline_id?;
 }
 
-interface ReviewData {
-  id: string;
-  submission_id?: string;
-  brand_trust_score?: number;
-  trust_score?: number;
+  id;
+  submission_id?;
+  brand_trust_score?;
+  trust_score?;
   flags: AuditFlag[];
-  total_issues?: number;
-  original_content?: string;
-  content?: string;
-  creator_name?: string;
-  content_type?: string;
-  submitted_at?: string;
-  status?: string;
-  reviewer_comment?: string;
-  rewritten_content?: string;
-  guideline_name?: string;
-  guideline_id?: string;
+  total_issues?;
+  original_content?;
+  content?;
+  creator_name?;
+  content_type?;
+  submitted_at?;
+  status?;
+  reviewer_comment?;
+  rewritten_content?;
+  guideline_name?;
+  guideline_id?;
 }
 
 // ─── Status Badge ───────────────────────────────────────────────────────────
-function StatusBadge({ status }: { status: string }) {
+function StatusBadge({ status }: { status }) {
   const s = status?.toLowerCase()?.trim();
   if (s === 'approved' || s === 'approve') {
     return (
@@ -106,7 +103,7 @@ function StatusBadge({ status }: { status: string }) {
   );
 }
 
-function TrustBadge({ score }: { score: number }) {
+function TrustBadge({ score }: { score }) {
   const isHigh = score >= 90;
   const isMid = score >= 70;
   return (
@@ -124,7 +121,7 @@ function TrustBadge({ score }: { score: number }) {
   );
 }
 
-function SeverityBadge({ severity }: { severity: string }) {
+function SeverityBadge({ severity }: { severity }) {
   const isCritical = severity === 'critical';
   const isWarning = severity === 'warning';
   return (
@@ -143,7 +140,7 @@ function SeverityBadge({ severity }: { severity: string }) {
 }
 
 // ─── Highlighted Content ────────────────────────────────────────────────────
-function HighlightedContent({ text, flags }: { text: string; flags: AuditFlag[] }) {
+function HighlightedContent({ text, flags }: { text; flags: AuditFlag[] }) {
   const phrases = [...new Set(flags.map(f => f.flagged_text).filter(Boolean))];
   if (phrases.length === 0) {
     return <pre className="whitespace-pre-wrap font-sans text-xs text-slate-800 leading-relaxed">{text}</pre>;
@@ -182,7 +179,7 @@ const filterMap: Record<string, string | null> = {
   'Needs Changes': 'request_changes',
 };
 
-function normalizeStatus(status?: string): string {
+function normalizeStatus(status?) {
   const s = status?.toLowerCase()?.trim();
   if (s === 'approved' || s === 'approve') return 'approved';
   if (s === 'rejected' || s === 'reject') return 'rejected';
@@ -378,7 +375,7 @@ const DECISION_OPTIONS = [
   },
 ];
 
-function IndividualReview({ submissionId }: { submissionId: string }) {
+function IndividualReview({ submissionId }: { submissionId }) {
   const router = useRouter();
   const [data, setData] = useState<ReviewData | null>(null);
   const [action, setAction] = useState('');

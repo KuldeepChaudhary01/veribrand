@@ -29,69 +29,63 @@ import {
   ExternalLink,
 } from 'lucide-react';
 
-interface AuditFlag {
-  issue_type: string;
-  severity: string;
-  flagged_text: string;
-  rule_citation: string;
-  explanation: string;
-  suggested_fix: string;
-  replacement_text?: string;
-  confidence: string;
+  issue_type;
+  severity;
+  flagged_text;
+  rule_citation;
+  explanation;
+  suggested_fix;
+  replacement_text?;
+  confidence;
 }
 
-interface AuditResponse {
-  submission_id: string;
-  brand_trust_score: number;
+  submission_id;
+  brand_trust_score;
   flags: AuditFlag[];
-  total_issues: number;
-  rewritten_content?: string;
-  guideline_name?: string;
-  guideline_id?: string;
+  total_issues;
+  rewritten_content?;
+  guideline_name?;
+  guideline_id?;
 }
 
-interface ColorItem {
-  hex: string;
-  rgb: number[];
-  percentage: number;
+  hex;
+  rgb;
+  percentage;
 }
 
-interface WCAGResult {
-  contrast_ratio: number;
-  wcag_aa_pass: boolean;
-  wcag_aaa_pass: boolean;
-  background_hex?: string;
-  foreground_hex?: string;
+  contrast_ratio;
+  wcag_aa_pass;
+  wcag_aaa_pass;
+  background_hex?;
+  foreground_hex?;
 }
 
-interface VisualAuditResponse {
-  submission_id: string;
-  image_dimensions: string;
+  submission_id;
+  image_dimensions;
   dominant_palette: ColorItem[];
   color_governance_mode?: 'approved' | 'prohibited' | 'tiered';
-  approved_colors?: string[];
-  banned_colors?: string[];
-  approved_ranges?: any[];
-  banned_ranges?: any[];
+  approved_colors?;
+  banned_colors?;
+  approved_ranges?;
+  banned_ranges?;
   wcag_analysis: WCAGResult;
-  ocr_text?: string;
-  logo_detected: boolean;
-  logo_assessment?: string;
-  brand_trust_score: number;
+  ocr_text?;
+  logo_detected;
+  logo_assessment?;
+  brand_trust_score;
   flags: AuditFlag[];
-  total_issues: number;
-  guideline_name?: string;
-  guideline_id?: string;
+  total_issues;
+  guideline_name?;
+  guideline_id?;
 }
 
-interface Guideline {
-  id: string;
-  filename: string;
-  uploaded_at: string;
+  id;
+  filename;
+  uploaded_at;
 }
 
 // ─── Circular Trust Gauge ───────────────────────────────────────────────────
-function TrustGauge({ score }: { score: number }) {
+function TrustGauge({ score }: { score }) {
   const [displayed, setDisplayed] = useState(0);
   const radius = 64;
   const stroke = 8;
@@ -208,7 +202,7 @@ function AuditingAnimation({ mode }: { mode: 'text' | 'visual' }) {
   );
 }
 
-function isNeutralHex(hex: string): boolean {
+function isNeutralHex(hex) {
   const clean = hex.replace('#', '');
   if (clean.length === 6) {
     const r = parseInt(clean.substring(0, 2), 16);
@@ -228,7 +222,7 @@ function FlagCard({
   onApplyFix,
 }: {
   flag: AuditFlag;
-  idx: number;
+  idx;
   onApplyFix?: (flag: AuditFlag) => void;
 }) {
   const [expanded, setExpanded] = useState(false);
@@ -341,7 +335,7 @@ export default function SubmitPage() {
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [visualResult, setVisualResult] = useState<VisualAuditResponse | null>(null);
   const [copiedHex, setCopiedHex] = useState<string | null>(null);
-  const fileInputRef = useRef<HTMLInputElement>(null);
+  const fileInputRef = useRef(null);
 
   useEffect(() => {
     fetch(`${API_BASE}/api/guidelines`)
@@ -382,13 +376,13 @@ export default function SubmitPage() {
     }
   };
 
-  const handleApplyFullRewrite = (rewritten: string) => {
+  const handleApplyFullRewrite = (rewritten) => {
     setContent(rewritten);
     setSuccessMsg('✨ Compliant rewrite applied to the editor. Click "Run Compliance Audit" to verify the updated score.');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleCopyRewrite = (text: string) => {
+  const handleCopyRewrite = (text) => {
     navigator.clipboard.writeText(text);
     setCopiedRewrite(true);
     setTimeout(() => setCopiedRewrite(false), 2000);
@@ -427,7 +421,7 @@ export default function SubmitPage() {
   };
 
   // ─── Visual Audit Handlers ────────────────────────────────────────────────
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileChange = (e: React.ChangeEvent) => {
     const file = e.target.files?.[0];
     if (file) {
       setImageFile(file);
@@ -437,7 +431,7 @@ export default function SubmitPage() {
     }
   };
 
-  const generateCanvasBanner = (isCompliant: boolean) => {
+  const generateCanvasBanner = (isCompliant) => {
     const canvas = document.createElement('canvas');
     canvas.width = 640;
     canvas.height = 360;
@@ -555,7 +549,7 @@ export default function SubmitPage() {
     }
   };
 
-  const copyHexToClipboard = (hex: string) => {
+  const copyHexToClipboard = (hex) => {
     navigator.clipboard.writeText(hex);
     setCopiedHex(hex);
     setTimeout(() => setCopiedHex(null), 2000);

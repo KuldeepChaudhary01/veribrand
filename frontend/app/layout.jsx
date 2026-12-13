@@ -1,9 +1,8 @@
-import type { Metadata } from "next";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
-export const metadata: Metadata = {
+export const metadata = {
   title: "VeriBrand — Enterprise Brand Governance Platform",
   description: "Autonomous brand governance platform. Deterministic rule checking, Gemini 2.5 Flash RAG, Intent-Preserving AI Rewrites, and Multi-Modal Visual Auditing.",
   icons: {
@@ -11,11 +10,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }) {
   return (
     <html lang="en" className="h-full light" style={{ colorScheme: 'light' }}>
       <body

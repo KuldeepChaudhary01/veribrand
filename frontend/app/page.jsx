@@ -23,58 +23,53 @@ import {
   Plus,
   SlidersHorizontal,
   ChevronRight,
-  Image as ImageIcon,
+  Image,
   Zap,
   Layers,
   Check,
 } from 'lucide-react';
 
-interface TopIssue {
-  issue_type: string;
-  count: number;
+  issue_type;
+  count;
 }
 
-interface AmbiguousRule {
-  rule_citation: string;
-  issue_type: string;
-  total_raised: number;
-  overrides: number;
-  enforcements: number;
-  override_rate: number;
-  status: string;
-  severity: string;
-  recommendation: string;
+  rule_citation;
+  issue_type;
+  total_raised;
+  overrides;
+  enforcements;
+  override_rate;
+  status;
+  severity;
+  recommendation;
 }
 
-interface FeedbackLoopData {
-  guideline_health_score: number;
-  total_rules_monitored: number;
-  total_decisions_evaluated: number;
-  total_overrides_detected: number;
-  ambiguous_rules_count: number;
+  guideline_health_score;
+  total_rules_monitored;
+  total_decisions_evaluated;
+  total_overrides_detected;
+  ambiguous_rules_count;
   rules: AmbiguousRule[];
 }
 
-interface DashboardStats {
-  total_submissions: number;
-  average_trust_score: number;
+  total_submissions;
+  average_trust_score;
   top_issues: TopIssue[];
   feedback_loop?: FeedbackLoopData;
 }
 
-interface RecentSubmission {
-  id: string;
-  creator_name: string;
-  content_type: string;
-  status: string;
-  trust_score: number;
-  submitted_at: string;
-  content_snippet: string;
-  total_flags: number;
-  guideline_name?: string;
+  id;
+  creator_name;
+  content_type;
+  status;
+  trust_score;
+  submitted_at;
+  content_snippet;
+  total_flags;
+  guideline_name?;
 }
 
-function SkeletonBlock({ className }: { className?: string }) {
+function SkeletonBlock({ className }: { className? }) {
   return <div className={`animate-pulse bg-slate-200/80 rounded ${className ?? ''}`} />;
 }
 

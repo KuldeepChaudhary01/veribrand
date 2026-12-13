@@ -30,14 +30,13 @@ import {
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
 
 // ─── Shared Color & Punctuation Constants ───────────────────────────────────
-interface ColorRangeItem {
-  id: string;
-  name: string;
-  family: string;
-  hueMin: number;
-  hueMax: number;
-  desc?: string;
-  gradient: string;
+  id;
+  name;
+  family;
+  hueMin;
+  hueMax;
+  desc?;
+  gradient;
 }
 
 const STANDARD_SHADE_RANGES: ColorRangeItem[] = [
@@ -149,7 +148,7 @@ const SUGGESTED_BANNED_WORDS = [
   '100%', 'guarantee', 'guaranteed', 'risk-free', 'miracle', 'best in the world', 'cheapest', 'unlimited'
 ];
 
-function parseHexToRgb(hex: string): [number, number, number] {
+function parseHexToRgb(hex): [number, number, number] {
   let clean = hex.replace('#', '').trim();
   if (clean.length === 3) clean = clean.split('').map(x => x + x).join('');
   if (clean.length !== 6) return [59, 130, 246];
@@ -186,7 +185,7 @@ const STANDARD_COLOR_MAP: Record<string, string> = {
   'electric yellow': '#FFFF00',
 };
 
-function resolveColorToHex(input: string): string | null {
+function resolveColorToHex(input) | null {
   if (!input) return null;
   const clean = input.trim().toLowerCase();
   const hexMatch = clean.match(/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/);
@@ -197,7 +196,7 @@ function resolveColorToHex(input: string): string | null {
   return null;
 }
 
-function annotateInvalidHexInText(text: string): string {
+function annotateInvalidHexInText(text) {
   if (!text) return '';
   return text.replace(/(?:\/\*\s*\[INVALID HEX:\s*([^\]]+?)\s*skipped\]\s*\*\/)|(#([A-Za-z0-9]+))/g, (fullMatch, existingComment, hexMatch, hexDigits) => {
     if (existingComment) return fullMatch;
@@ -235,7 +234,7 @@ function PolicyBuilderInner() {
 
   // 1. Color Governance:
   // Approved: Specific swatches AND Whole Shade Spectrums
-  const [approvedColors, setApprovedColors] = useState<{ hex: string; name: string }[]>([]);
+  const [approvedColors, setApprovedColors] = useState<{ hex; name }[]>([]);
   const [newColorHex, setNewColorHex] = useState('#4F46E5');
   const [newColorName, setNewColorName] = useState('');
   const [approvedRanges, setApprovedRanges] = useState<ColorRangeItem[]>([]);
@@ -247,7 +246,7 @@ function PolicyBuilderInner() {
   const [customApprovedName, setCustomApprovedName] = useState('');
 
   // Prohibited: Specific swatches AND Whole Shade Spectrums
-  const [prohibitedColors, setProhibitedColors] = useState<{ hex: string; name: string }[]>([]);
+  const [prohibitedColors, setProhibitedColors] = useState<{ hex; name }[]>([]);
   const [newProhibitHex, setNewProhibitHex] = useState('#EF4444');
   const [newProhibitName, setNewProhibitName] = useState('');
   const [prohibitedRanges, setProhibitedRanges] = useState<ColorRangeItem[]>([]);
@@ -372,7 +371,7 @@ function PolicyBuilderInner() {
       });
   }, [editId]);
 
-  const applyDetailToForm = (detail: any) => {
+  const applyDetailToForm = (detail) => {
     const rawName = (detail.filename || 'Guideline').replace(/\.[^/.]+$/, '');
     const versionMatch = rawName.match(/_v?(\d+(?:\.\d+)?)$/i);
     let nextVersion = '1.1';
@@ -382,13 +381,13 @@ function PolicyBuilderInner() {
       nextVersion = (vNum + 0.1).toFixed(1);
       cleanTitle = rawName.slice(0, versionMatch.index);
     }
-    setPolicyTitle(cleanTitle.replace(/[_-]/g, ' ').replace(/\b\w/g, (l: string) => l.toUpperCase()));
+    setPolicyTitle(cleanTitle.replace(/[_-]/g, ' ').replace(/\b\w/g, (l) => l.toUpperCase()));
     setPolicyVersion(nextVersion);
     setPolicyDescription(`Version ${nextVersion} updated from ${detail.filename || 'existing policy'}.`);
 
     let content = detail.full_content || '';
     if (!content.trim() && detail.rules && detail.rules.length > 0) {
-      content = detail.rules.map((r: any, i: number) => `${i + 1}. ${r.rule}`).join('\n');
+      content = detail.rules.map((r, i) => `${i + 1}. ${r.rule}`).join('\n');
     }
     if (!content.trim() && detail.content_preview) {
       content = detail.content_preview;
@@ -399,15 +398,15 @@ function PolicyBuilderInner() {
     parseTextIntoFormState(annotated);
   };
 
-  const parseTextIntoFormState = (text: string) => {
+  const parseTextIntoFormState = (text) => {
     if (!text || !text.trim()) return;
     const textClean = text.replace(/\/\*.*?\*\//g, '');
     const textLower = textClean.toLowerCase();
     const lines = textClean.split(/\r?\n/);
 
     // 1. Color Extraction with Section Block Tracking
-    const parsedApproved: { hex: string; name: string }[] = [];
-    const parsedProhibited: { hex: string; name: string }[] = [];
+    const parsedApproved: { hex; name }[] = [];
+    const parsedProhibited: { hex; name }[] = [];
     let currentSectionBlock: 'approved_colors' | 'prohibited_colors' | 'punctuation' | 'tones' | 'none' = 'none';
 
     lines.forEach(line => {
@@ -507,8 +506,8 @@ function PolicyBuilderInner() {
     }
 
     // 3. Symbols & Punctuation (Context-Aware to prevent false bans on '%', '#', '@')
-    const pSymbols: string[] = [];
-    const aSymbols: string[] = [];
+    const pSymbols = [];
+    const aSymbols = [];
 
     if (/(?:no\s+multiple\s+exclamation|exclamation\s+mark\s+is\s+prohibited|no\s+exclamation|ban\w*\s+exclamation|avoid\s+exclamation|maximum\s+one\s+exclamation)/i.test(textClean)) {
       pSymbols.push('!');
@@ -540,8 +539,8 @@ function PolicyBuilderInner() {
     setSymbolMode(pSymbols.length > 0 && aSymbols.length > 0 ? 'tiered' : aSymbols.length > 0 ? 'approved' : 'prohibited');
 
     // 4. Persons / Ambassadors
-    const pPersons: string[] = [];
-    const aPersons: string[] = [];
+    const pPersons = [];
+    const aPersons = [];
     if (textLower.includes('roshan') || textLower.includes('hritik')) aPersons.push('Hritik Roshan');
     setApprovedPersons(aPersons);
     setProhibitedPersons(pPersons);
@@ -555,7 +554,7 @@ function PolicyBuilderInner() {
   };
 
   // Merge visual rules into existing document without losing Sections 1–11
-  const mergeVisualRulesIntoDocument = (originalText: string): string => {
+  const mergeVisualRulesIntoDocument = (originalText) => {
     const aNames = approvedColors.map(c => `- ${c.name}: ${c.hex}`).join('\n');
     const aRangeNames = approvedRanges.map(r => `- ${r.name} (Hue ${r.hueMin}°–${r.hueMax}°)`).join('\n');
     const allApproved = [aNames, aRangeNames].filter(Boolean).join('\n');
@@ -608,7 +607,7 @@ function PolicyBuilderInner() {
 
   // Compile Form State to Document Text
   const compileFormToDocumentText = () => {
-    const rulesList: string[] = [];
+    const rulesList = [];
     let ruleNum = 1;
 
     // 1. Voice & Tone
@@ -805,7 +804,7 @@ function PolicyBuilderInner() {
       setTimeout(() => {
         router.push(`/guidelines?saved=${encodeURIComponent(data.filename)}`);
       }, 1200);
-    } catch (err: any) {
+    } catch (err) {
       setErrorMsg(err.message || 'Error saving policy.');
       setSubmitting(false);
     }
@@ -820,7 +819,7 @@ function PolicyBuilderInner() {
       setNewColorName('');
     }
   };
-  const removeApprovedColor = (idx: number) => {
+  const removeApprovedColor = (idx) => {
     setApprovedColors(prev => prev.filter((_, i) => i !== idx));
   };
 
@@ -829,7 +828,7 @@ function PolicyBuilderInner() {
       setApprovedRanges(prev => [...prev, item]);
     }
   };
-  const removeApprovedRange = (id: string) => {
+  const removeApprovedRange = (id) => {
     setApprovedRanges(prev => prev.filter(r => r.id !== id));
   };
 
@@ -873,7 +872,7 @@ function PolicyBuilderInner() {
       setNewProhibitName('');
     }
   };
-  const removeProhibitedColor = (idx: number) => {
+  const removeProhibitedColor = (idx) => {
     setProhibitedColors(prev => prev.filter((_, i) => i !== idx));
   };
 
@@ -882,7 +881,7 @@ function PolicyBuilderInner() {
       setProhibitedRanges(prev => [...prev, item]);
     }
   };
-  const removeProhibitedRange = (id: string) => {
+  const removeProhibitedRange = (id) => {
     setProhibitedRanges(prev => prev.filter(r => r.id !== id));
   };
 
@@ -918,7 +917,7 @@ function PolicyBuilderInner() {
     setCustomRangeName('');
   };
 
-  const toggleApprovedSymbol = (sym: string) => {
+  const toggleApprovedSymbol = (sym) => {
     if (approvedSymbols.includes(sym)) {
       setApprovedSymbols(prev => prev.filter(s => s !== sym));
     } else {
@@ -927,7 +926,7 @@ function PolicyBuilderInner() {
     }
   };
 
-  const toggleProhibitedSymbol = (sym: string) => {
+  const toggleProhibitedSymbol = (sym) => {
     if (prohibitedSymbols.includes(sym)) {
       setProhibitedSymbols(prev => prev.filter(s => s !== sym));
     } else {

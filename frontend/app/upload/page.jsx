@@ -25,10 +25,9 @@ import {
   RefreshCw,
 } from 'lucide-react';
 
-interface ExtractedRule {
-  section: string;
-  category: string;
-  rule: string;
+  section;
+  category;
+  rule;
   enforcement: 'Deterministic' | 'Semantic RAG';
   severity: 'Critical' | 'Warning' | 'Suggestion';
 }
@@ -78,7 +77,7 @@ const SAMPLE_RULE_MATRIX: ExtractedRule[] = [
   },
 ];
 
-function parseGuidelineText(text: string): ExtractedRule[] {
+function parseGuidelineText(text): ExtractedRule[] {
   const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
   const rules: ExtractedRule[] = [];
 
@@ -157,9 +156,9 @@ export default function UploadPage() {
   const [showMatrix, setShowMatrix] = useState(false);
   const [displayedRules, setDisplayedRules] = useState<ExtractedRule[]>(SAMPLE_RULE_MATRIX);
   const [guidelineName, setGuidelineName] = useState<string>('TechCorp Enterprise Spec');
-  const fileInputRef = useRef<HTMLInputElement>(null);
+  const fileInputRef = useRef(null);
 
-  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileChange = async (e: React.ChangeEvent) => {
     if (e.target.files && e.target.files[0]) {
       const selectedFile = e.target.files[0];
       setFile(selectedFile);

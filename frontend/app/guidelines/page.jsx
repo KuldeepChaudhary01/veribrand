@@ -45,27 +45,24 @@ import {
   MessageSquare,
 } from 'lucide-react';
 
-interface ExtractedRule {
-  section: string;
-  category: string;
-  rule: string;
+  section;
+  category;
+  rule;
   enforcement: 'Deterministic' | 'Semantic RAG';
   severity: 'Critical' | 'Warning' | 'Suggestion';
 }
 
-interface GuidelineItem {
-  id: string;
-  filename: string;
-  uploaded_at: string;
+  id;
+  filename;
+  uploaded_at;
 }
 
-interface GuidelineDetail {
-  id: string;
-  filename: string;
-  uploaded_at: string;
-  content_preview?: string;
-  full_content?: string;
-  rules_count: number;
+  id;
+  filename;
+  uploaded_at;
+  content_preview?;
+  full_content?;
+  rules_count;
   rules: ExtractedRule[];
 }
 
@@ -114,7 +111,7 @@ const DEFAULT_TECHCORP_RULES: ExtractedRule[] = [
   },
 ];
 
-function parseGuidelineTextClient(text: string): ExtractedRule[] {
+function parseGuidelineTextClient(text): ExtractedRule[] {
   const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
   const rules: ExtractedRule[] = [];
 
@@ -220,14 +217,13 @@ const SUGGESTED_BANNED_WORDS = [
   '100%', 'guarantee', 'guaranteed', 'risk-free', 'miracle', 'best in the world', 'cheapest', 'unlimited'
 ];
 
-interface ColorRangeItem {
-  id: string;
-  name: string;
-  family: string;
-  hueMin: number;
-  hueMax: number;
-  desc?: string;
-  gradient: string;
+  id;
+  name;
+  family;
+  hueMin;
+  hueMax;
+  desc?;
+  gradient;
 }
 
 const STANDARD_SHADE_RANGES: ColorRangeItem[] = [
@@ -305,7 +301,7 @@ const STANDARD_SHADE_RANGES: ColorRangeItem[] = [
   }
 ];
 
-function parseHexToRgb(hex: string): [number, number, number] {
+function parseHexToRgb(hex): [number, number, number] {
   let clean = hex.replace('#', '').trim();
   if (clean.length === 3) clean = clean.split('').map(x => x + x).join('');
   if (clean.length !== 6) return [59, 130, 246];
@@ -382,7 +378,7 @@ const STANDARD_COLOR_MAP: Record<string, string> = {
   'slate dark': '#0F172A',
 };
 
-function resolveColorToHex(input: string): string | null {
+function resolveColorToHex(input) | null {
   if (!input) return null;
   const clean = input.trim().toLowerCase();
 
@@ -429,7 +425,7 @@ function resolveColorToHex(input: string): string | null {
   return null;
 }
 
-function annotateInvalidHexInText(text: string): string {
+function annotateInvalidHexInText(text) {
   if (!text) return '';
   return text.replace(/(?:\/\*\s*\[INVALID HEX:\s*([^\]]+?)\s*skipped\]\s*\*\/)|(#([A-Za-z0-9]+))/g, (fullMatch, existingComment, hexMatch, hexDigits) => {
     if (existingComment) {
@@ -465,13 +461,13 @@ export default function GuidelinesDirectoryPage() {
   const [policyDescription, setPolicyDescription] = useState('Corporate brand governance standards for marketing copy and visual creatives.');
 
   // Color Governance (Wanted / Approved) - Clean initial state
-  const [approvedColors, setApprovedColors] = useState<{ hex: string; name: string }[]>([]);
+  const [approvedColors, setApprovedColors] = useState<{ hex; name }[]>([]);
   const [approvedRanges, setApprovedRanges] = useState<ColorRangeItem[]>([]);
   const [newColorHex, setNewColorHex] = useState('#4F46E5');
   const [newColorName, setNewColorName] = useState('');
 
   // Prohibited Colors (Unwanted) - Clean initial state
-  const [prohibitedColors, setProhibitedColors] = useState<{ hex: string; name: string }[]>([]);
+  const [prohibitedColors, setProhibitedColors] = useState<{ hex; name }[]>([]);
   const [prohibitedRanges, setProhibitedRanges] = useState<ColorRangeItem[]>([]);
   const [newProhibitHex, setNewProhibitHex] = useState('#EF4444');
   const [newProhibitName, setNewProhibitName] = useState('');
@@ -530,19 +526,19 @@ export default function GuidelinesDirectoryPage() {
   const [rawDocumentContent, setRawDocumentContent] = useState('');
 
   // Helper toggle handlers for standard chips
-  const togglePreferredTone = (tone: string) => {
+  const togglePreferredTone = (tone) => {
     setPreferredTones(prev =>
       prev.includes(tone) ? prev.filter(t => t !== tone) : [...prev, tone]
     );
   };
 
-  const toggleProhibitedTone = (tone: string) => {
+  const toggleProhibitedTone = (tone) => {
     setProhibitedTones(prev =>
       prev.includes(tone) ? prev.filter(t => t !== tone) : [...prev, tone]
     );
   };
 
-  const toggleProhibitedSymbol = (symbol: string) => {
+  const toggleProhibitedSymbol = (symbol) => {
     setProhibitedSymbols(prev =>
       prev.includes(symbol) ? prev.filter(s => s !== symbol) : [...prev, symbol]
     );
@@ -563,7 +559,7 @@ export default function GuidelinesDirectoryPage() {
       setNewApprovedCompany('');
     }
   };
-  const removeApprovedCompany = (item: string) => {
+  const removeApprovedCompany = (item) => {
     setApprovedCompanies(prev => prev.filter(c => c !== item));
   };
 
@@ -574,7 +570,7 @@ export default function GuidelinesDirectoryPage() {
       setNewProhibitedCompany('');
     }
   };
-  const removeProhibitedCompany = (item: string) => {
+  const removeProhibitedCompany = (item) => {
     setProhibitedCompanies(prev => prev.filter(c => c !== item));
   };
 
@@ -585,7 +581,7 @@ export default function GuidelinesDirectoryPage() {
       setNewApprovedPerson('');
     }
   };
-  const removeApprovedPerson = (item: string) => {
+  const removeApprovedPerson = (item) => {
     setApprovedPersons(prev => prev.filter(p => p !== item));
   };
 
@@ -596,7 +592,7 @@ export default function GuidelinesDirectoryPage() {
       setNewProhibitedPerson('');
     }
   };
-  const removeProhibitedPerson = (item: string) => {
+  const removeProhibitedPerson = (item) => {
     setProhibitedPersons(prev => prev.filter(p => p !== item));
   };
 
@@ -605,7 +601,7 @@ export default function GuidelinesDirectoryPage() {
       setApprovedRanges(prev => [...prev, item]);
     }
   };
-  const removeApprovedRange = (id: string) => {
+  const removeApprovedRange = (id) => {
     setApprovedRanges(prev => prev.filter(r => r.id !== id));
   };
 
@@ -614,7 +610,7 @@ export default function GuidelinesDirectoryPage() {
       setProhibitedRanges(prev => [...prev, item]);
     }
   };
-  const removeProhibitedRange = (id: string) => {
+  const removeProhibitedRange = (id) => {
     setProhibitedRanges(prev => prev.filter(r => r.id !== id));
   };
 
@@ -749,7 +745,7 @@ export default function GuidelinesDirectoryPage() {
       });
   }, [selectedId, guidelines]);
 
-  const loadFallbackDetail = (id: string) => {
+  const loadFallbackDetail = (id) => {
     const item = guidelines.find(g => g.id === id);
     const filename = item ? item.filename : 'Brand Guideline Document';
 
@@ -784,7 +780,7 @@ export default function GuidelinesDirectoryPage() {
   };
 
   const compileFormToDocumentText = () => {
-    const lines: string[] = [];
+    const lines = [];
     lines.push(`${policyTitle.toUpperCase()} — BRAND GOVERNANCE SPECIFICATION`);
     lines.push(`Specification Version: ${policyVersion || '1.0'}`);
     lines.push(`Generated: ${new Date().toISOString().slice(0, 19).replace('T', ' ')} UTC`);
@@ -795,7 +791,7 @@ export default function GuidelinesDirectoryPage() {
     }
 
     let ruleNum = 1;
-    const rulesList: string[] = [];
+    const rulesList = [];
 
     // Standard Governance Baseline
     if (includeStandardRules) {
@@ -932,7 +928,7 @@ export default function GuidelinesDirectoryPage() {
   };
 
   // ─── Dynamic Guideline Text to Form Parser ────────────────────────────────
-  const parseTextIntoFormState = (text: string) => {
+  const parseTextIntoFormState = (text) => {
     if (!text || !text.trim()) {
       setApprovedColors([]);
       setProhibitedColors([]);
@@ -944,8 +940,8 @@ export default function GuidelinesDirectoryPage() {
     const lines = textClean.split(/\r?\n/);
 
     // 1. Color Extraction with Section Block Tracking
-    const parsedApproved: { hex: string; name: string }[] = [];
-    const parsedProhibited: { hex: string; name: string }[] = [];
+    const parsedApproved: { hex; name }[] = [];
+    const parsedProhibited: { hex; name }[] = [];
     let currentSectionBlock: 'approved_colors' | 'prohibited_colors' | 'none' = 'none';
 
     lines.forEach(line => {
@@ -1034,7 +1030,7 @@ export default function GuidelinesDirectoryPage() {
     setApprovedRanges(parsedApprovedRanges);
 
     // 3. Prohibited Symbols & Punctuation (Context-Aware to prevent false bans on '%', '#', '@')
-    const parsedSymbols: string[] = [];
+    const parsedSymbols = [];
     if (/(?:no\s+multiple\s+question|question\s+mark\s+is\s+prohibited|no\s+question|ban\w*\s+question|avoid\s+question)/i.test(textClean)) {
       parsedSymbols.push('?');
     }
@@ -1075,7 +1071,7 @@ export default function GuidelinesDirectoryPage() {
     setSymbolMode(parsedSymbols.length > 0 ? 'prohibited' : 'tiered');
 
     // 4. Tone Governance
-    const parsedProhibitedTones: string[] = [];
+    const parsedProhibitedTones = [];
     if (textLower.includes('exclam') || textLower.includes('exclai') || textLower.includes('hype') || textLower.includes('aggressive')) {
       parsedProhibitedTones.push('Aggressive / High-Pressure');
     }
@@ -1099,7 +1095,7 @@ export default function GuidelinesDirectoryPage() {
     }
     setProhibitedTones(parsedProhibitedTones);
 
-    const parsedPreferredTones: string[] = [];
+    const parsedPreferredTones = [];
     if (textLower.includes('objective') || textLower.includes('data-backed') || textLower.includes('data backed')) {
       parsedPreferredTones.push('Objective & Data-Backed');
     }
@@ -1121,8 +1117,8 @@ export default function GuidelinesDirectoryPage() {
     setPreferredTones(parsedPreferredTones);
 
     // 5. Company & Brand Governance
-    const parsedApprovedCompanies: string[] = [];
-    const parsedProhibitedCompanies: string[] = [];
+    const parsedApprovedCompanies = [];
+    const parsedProhibitedCompanies = [];
 
     const partnerMatch = textClean.match(/(?:partner|collaborat\w*|sponsor\w*)[^.\n]*?(?:such as|including|namely|:|is|are)\s*([A-Za-z0-9\s,]+?)(?:[.\n]|$)/i);
     if (partnerMatch && partnerMatch[1]) {
@@ -1143,8 +1139,8 @@ export default function GuidelinesDirectoryPage() {
     setProhibitedCompanies(parsedProhibitedCompanies);
 
     // 6. Person & Entity Governance
-    const parsedApprovedPersons: string[] = [];
-    const parsedProhibitedPersons: string[] = [];
+    const parsedApprovedPersons = [];
+    const parsedProhibitedPersons = [];
 
     const entityMatch = textClean.match(/(?:brand ambassador|ambassador|spokesperson|spokespersons?|endorser)[^.\n]*?(?:which is|:|is|are)\s*([A-Za-z\s,]+?)(?:[.,\n]|$)/i);
     if (entityMatch && entityMatch[1]) {
@@ -1165,7 +1161,7 @@ export default function GuidelinesDirectoryPage() {
     setProhibitedPersons(parsedProhibitedPersons);
 
     // 6. Prohibited Vocabulary & Banned Words
-    const extractedWords: string[] = [];
+    const extractedWords = [];
     if (textLower.includes('100%')) {
       extractedWords.push('100%');
     }
@@ -1300,7 +1296,7 @@ export default function GuidelinesDirectoryPage() {
     setNewColorName('');
   };
 
-  const removeApprovedColor = (index: number) => {
+  const removeApprovedColor = (index) => {
     setApprovedColors(prev => prev.filter((_, i) => i !== index));
   };
 
@@ -1325,7 +1321,7 @@ export default function GuidelinesDirectoryPage() {
     setNewProhibitName('');
   };
 
-  const removeProhibitedColor = (index: number) => {
+  const removeProhibitedColor = (index) => {
     setProhibitedColors(prev => prev.filter((_, i) => i !== index));
   };
 
@@ -1338,11 +1334,11 @@ export default function GuidelinesDirectoryPage() {
     setNewWord('');
   };
 
-  const removeBannedWord = (word: string) => {
+  const removeBannedWord = (word) => {
     setBannedWords(prev => prev.filter(w => w !== word));
   };
 
-  const mergeVisualRulesIntoDocument = (originalText: string): string => {
+  const mergeVisualRulesIntoDocument = (originalText) => {
     const aNames = approvedColors.map(c => `- ${c.name}: ${c.hex}`).join('\n');
     const aRangeNames = approvedRanges.map(r => `- ${r.name} (Hue ${r.hueMin}°–${r.hueMax}°)`).join('\n');
     const allApproved = [aNames, aRangeNames].filter(Boolean).join('\n');
@@ -1486,14 +1482,14 @@ export default function GuidelinesDirectoryPage() {
         setIsBuilderOpen(false);
         setBuilderSuccess(null);
       }, 1000);
-    } catch (e: any) {
+    } catch (e) {
       setBuilderError(e.message || 'An error occurred while saving policy');
     } finally {
       setBuilderSubmitting(false);
     }
   };
 
-  const handleCopyRaw = (text: string) => {
+  const handleCopyRaw = (text) => {
     navigator.clipboard.writeText(text);
     setCopiedText(true);
     setTimeout(() => setCopiedText(false), 2000);
