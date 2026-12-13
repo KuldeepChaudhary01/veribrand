@@ -1,0 +1,30 @@
+# FastAPI and server
+fastapi
+uvicorn[standard]
+python-multipart
+
+# Database
+sqlalchemy
+
+# RAG and embeddings
+chromadb
+google-genai
+
+# Data validation
+pydantic
+
+# PDF and Image processing (for guideline and visual audit)
+PyPDF2
+python-docx
+Pillow
+
+# Environment variables
+python-dotenv
+
+# Utilities
+python-dateutil
+
+# Testing
+pytest
+httpx
+
