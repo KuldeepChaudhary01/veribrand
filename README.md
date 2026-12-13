@@ -123,6 +123,6 @@ Frontend runs at `http://localhost:3000`.
 
 ---
 
-## CodeZen India 2026 — Team KR8
+## CodeZen India 2026
 - **Project Name:** VeriBrand
 - **Submission Type:** Round 3 Final Product
