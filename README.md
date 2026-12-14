@@ -19,7 +19,7 @@ VeriBrand is an automated brand governance platform that bridges the gap between
 
 ```
                     ┌──────────────────────────────────────────────┐
-                    │          Client Layer (Next.js 14)           │
+                    │          Client Layer (React)           │
                     │  App Router • Tailwind CSS • HTML5 Canvas    │
                     └──────────────────────┬───────────────────────┘
                                            │ JSON / Multipart
